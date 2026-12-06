@@ -12,5 +12,6 @@ build:
 	bundle exec jekyll build
 
 check:           ## public-safety checks on tracked files
-	@! git grep -nIE '/Users/|/home/|@gmail\.com|Co-Authored-By|Generated with' -- . ':!Makefile' || (echo "check failed" && false)
+	@! git grep -nIE '/Users/|/home/|Co-Authored-By|Generated with' -- . ':(exclude)Makefile' || (echo "check failed" && false)
+	@! git grep -nIE '@gmail\.com' -- . ':(exclude)Makefile' ':(exclude)_config.yml' || (echo "email outside _config.yml" && false)
 	@echo "check passed"

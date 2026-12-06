@@ -12,7 +12,7 @@ lang: en
 # Header links. An empty value hides the button.
 github: https://github.com/luissimaoaf
 linkedin: https://www.linkedin.com/in/luissimaoferreira
-email: ""     # TODO: address to show (rendered as mailto:)
+email: ferreiraluissimao@gmail.com   # shown as a mailto: button (approved by the author)
 cv_url: ""    # TODO: link to a public CV (no phone number, no address)
 
 markdown: kramdown
