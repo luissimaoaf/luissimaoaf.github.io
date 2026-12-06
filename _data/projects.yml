@@ -1,0 +1,74 @@
+# One entry per card, in display order. Each `slug` has a page projects/<slug>.md
+# and a thumbnail assets/img/thumbs/<slug>.png (made by scripts/thumbs.sh).
+# Claims here must not be stronger than the source repository's README/STATUS.
+
+- slug: cev-hedging
+  kind: research
+  status: Working paper, 2026
+  title: An error budget for delta hedging under CEV
+  blurb: >-
+    When does each source of hedging error matter: discrete rebalancing, a wrong
+    elasticity, a wrong volatility, transaction costs, or the bubble regime?
+  tags: [hedging, CEV, Monte Carlo]
+  links:
+    - { label: Paper, url: "https://github.com/luissimaoaf/cev-hedging/blob/main/paper/main.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/cev-hedging" }
+
+- slug: etf-mm-inventory
+  kind: research
+  status: Working paper, 2026
+  title: Market making in an ETF and its constituents
+  blurb: >-
+    A dealer quotes an ETF and its basket at once, hedges, and creates or
+    redeems units. The HJB equation reduces to one Riccati-type matrix equation.
+  tags: [market making, stochastic control, ETFs]
+  links:
+    - { label: Paper, url: "https://github.com/luissimaoaf/etf-mm-inventory/blob/main/paper/etf_marketmaking.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/etf-mm-inventory" }
+
+- slug: index-sv
+  kind: research
+  status: Working note, 2026
+  title: Stochastic volatility vs GARCH on six equity indices
+  blurb: >-
+    Bayesian SV with two independent exact-posterior MCMC samplers, against the
+    GARCH family out of sample, 2020–2026.
+  tags: [volatility, Bayesian, MCMC]
+  links:
+    - { label: Paper, url: "https://github.com/luissimaoaf/index-sv/blob/main/paper/main.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/index-sv" }
+
+- slug: phd-thesis
+  kind: thesis
+  status: PhD thesis, ISCTE-IUL (submission late 2026)
+  title: Exact simulation of multivariate jump diffusions with unbounded intensities
+  blurb: >-
+    Sampling SDE paths with no discretisation bias: guided bridges with
+    rough-path certificates, Bernoulli-factory races and exact jump skeletons.
+  tags: [exact simulation, rough paths, Bernoulli factories]
+  links:
+    - { label: Thesis, url: "https://github.com/luissimaoaf/phd/blob/main/pdfs/thesis.pdf" }
+    - { label: Papers 1–3, url: "/projects/phd-thesis/#papers" }
+
+- slug: exactjd
+  kind: software
+  status: Python library, v0.1.0
+  title: exactjd
+  blurb: >-
+    The thesis algorithms as a tested Python package, with reproducible random
+    streams, explicit certificates and statistical law tests.
+  tags: [Python, simulation, testing]
+  links:
+    - { label: Code, url: "https://github.com/luissimaoaf/exactjd" }
+
+- slug: optionpricing
+  kind: software
+  status: Python library
+  title: optionpricing
+  blurb: >-
+    American, European and Bermudan pricing: trees, ALO collocation, finite
+    differences, COS and Monte Carlo, with Greeks and implied volatility.
+  tags: [Python, derivatives, numerics]
+  links:
+    - { label: Report, url: "https://github.com/luissimaoaf/optionpricing/blob/main/reports/tex/report.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/optionpricing" }

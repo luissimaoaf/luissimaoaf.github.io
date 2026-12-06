@@ -1,0 +1,34 @@
+title: Luís Simão Ferreira
+author: Luís Simão Ferreira
+tagline: PhD candidate in Mathematical Finance · exact simulation, derivatives hedging, market making
+description: >-
+  Research portfolio of Luís Simão Ferreira: exact simulation of jump
+  diffusions, delta hedging under CEV, ETF market making and stochastic
+  volatility.
+url: https://luissimaoaf.github.io
+baseurl: ""
+lang: en
+
+# Header links. An empty value hides the button.
+github: https://github.com/luissimaoaf
+linkedin: https://www.linkedin.com/in/luissimaoferreira
+email: ""     # TODO: address to show (rendered as mailto:)
+cv_url: ""    # TODO: link to a public CV (no phone number, no address)
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # emits \( \) and \[ \]; rendered client-side by KaTeX
+
+permalink: pretty
+
+exclude:
+  - README.md
+  - LICENSE
+  - Makefile
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - assets/img/thumbs/MANIFEST.txt
+  - vendor/
+  - CLAUDE.md

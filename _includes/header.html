@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.author }}</a>
+    <p class="tagline">{{ site.tagline }}</p>
+    <nav class="links" aria-label="Contact">
+      {% if site.cv_url != "" %}<a class="btn btn-primary" href="{{ site.cv_url }}">CV</a>{% endif %}
+      {% if site.github != "" %}<a class="btn" href="{{ site.github }}">GitHub</a>{% endif %}
+      {% if site.linkedin != "" %}<a class="btn" href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
+      {% if site.email != "" %}<a class="btn" href="mailto:{{ site.email }}">Email</a>{% endif %}
+    </nav>
+  </div>
+</header>

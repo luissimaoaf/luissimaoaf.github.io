@@ -1,0 +1,7 @@
+# slug	repo	commit	source
+cev-hedging	papers/cev-hedging	0bf9bc4	paper/generated/budget_map.pdf
+etf-mm-inventory	papers/etf-mm-inventory	488bb4e	paper/generated/fig_policy.pdf
+index-sv	papers/index-sv	16a1966	paper/generated/volatility.pdf
+phd-thesis	exactjd	a9352df	generated/figures/skeleton_refinement.png
+exactjd	exactjd	a9352df	generated/figures/heston_race_refinement.png
+optionpricing	optionpricing	3556d56	reports/figures/boundary_cev.pdf
