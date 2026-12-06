@@ -32,3 +32,7 @@ exclude:
   - assets/img/thumbs/MANIFEST.txt
   - vendor/
   - CLAUDE.md
+
+defaults:
+  - scope: { path: "projects" }
+    values: { layout: project, math: true }
