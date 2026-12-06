@@ -13,7 +13,7 @@ lang: en
 github: https://github.com/luissimaoaf
 linkedin: https://www.linkedin.com/in/luissimaoferreira
 email: ferreiraluissimao@gmail.com   # shown as a mailto: button (approved by the author)
-cv_url: ""    # TODO: link to a public CV (no phone number, no address)
+cv_url: https://github.com/luissimaoaf/luissimaoaf.github.io/releases/download/cv/Luis_Simao_Ferreira_CV.pdf   # release asset; replace with: gh release upload cv <file> --clobber
 
 markdown: kramdown
 kramdown:
