@@ -1,42 +1,73 @@
 # One entry per card, in display order. Each `slug` has a page projects/<slug>.md
 # and a thumbnail assets/img/thumbs/<slug>.png (made by scripts/thumbs.sh).
 # Claims here must not be stronger than the source repository's README/STATUS.
-
-- slug: cev-hedging
-  kind: research
-  status: Working paper, 2026
-  title: An error budget for delta hedging under CEV
-  blurb: >-
-    When does each source of hedging error matter: discrete rebalancing, a wrong
-    elasticity, a wrong volatility, transaction costs, or the bubble regime?
-  tags: [hedging, CEV, Monte Carlo]
-  links:
-    - { label: Paper, url: "https://github.com/luissimaoaf/cev-hedging/blob/main/paper/main.pdf" }
-    - { label: Code, url: "https://github.com/luissimaoaf/cev-hedging" }
+#
+# featured: true pins the card in the first row (keep it to three).
+# result:   one headline finding, with its label (proved / numerically checked /
+#           conjectured) and a link to where the evidence lives.
+# stack:    language and main libraries, from the repo's requirements/pyproject.
 
 - slug: etf-mm-inventory
   kind: research
-  status: Working paper, 2026
+  featured: true
+  status: Working paper · draft, not yet submitted
   title: Market making in an ETF and its constituents
   blurb: >-
     A dealer quotes an ETF and its basket at once, hedges, and creates or
-    redeems units. The HJB equation reduces to one Riccati-type matrix equation.
+    redeems units. In factor coordinates the HJB equation reduces to one
+    Riccati-type matrix equation, with explicit hedging rates and an integer
+    creation/redemption rule.
+  result:
+    label: Numerically checked, in-model
+    text: >-
+      Being able to deliver a constituent at the next creation cutoff raises a
+      long dealer's bid for it by up to 6.5 cents, mostly in the last hours
+      before the cutoff.
+  stack: Python · NumPy, SciPy, Matplotlib
   tags: [market making, stochastic control, ETFs]
   links:
     - { label: Paper, url: "https://github.com/luissimaoaf/etf-mm-inventory/blob/main/paper/etf_marketmaking.pdf" }
     - { label: Code, url: "https://github.com/luissimaoaf/etf-mm-inventory" }
 
-- slug: index-sv
+- slug: cev-hedging
   kind: research
-  status: Working note, 2026
-  title: Stochastic volatility vs GARCH on six equity indices
+  featured: true
+  status: Working paper · draft, not yet submitted
+  title: An error budget for delta hedging under CEV
   blurb: >-
-    Bayesian SV with two independent exact-posterior MCMC samplers, against the
-    GARCH family out of sample, 2020–2026.
-  tags: [volatility, Bayesian, MCMC]
+    When does each source of hedging error matter: discrete rebalancing, a wrong
+    elasticity, a wrong volatility, transaction costs, or the bubble regime?
+    Pathwise cost identities give a variance budget with explicit coefficients.
+  result:
+    label: Numerically checked
+    text: >-
+      The error budget predicts the simulated standard deviation of the hedging
+      cost within 9% in all 138 finite-variance cases (seeds 601–603).
+  stack: Python 3.12 · NumPy, SciPy, mpmath, pytest (pinned)
+  tags: [hedging, CEV, Monte Carlo]
   links:
-    - { label: Paper, url: "https://github.com/luissimaoaf/index-sv/blob/main/paper/main.pdf" }
-    - { label: Code, url: "https://github.com/luissimaoaf/index-sv" }
+    - { label: Paper, url: "https://github.com/luissimaoaf/cev-hedging/blob/main/paper/main.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/cev-hedging" }
+
+- slug: exactjd
+  kind: software
+  featured: true
+  status: Python library, v0.1.0
+  title: exactjd
+  blurb: >-
+    The thesis algorithms as a tested Python package: exact and ε-strong
+    samplers for jump diffusions, reproducible random streams, explicit
+    certificates, and a hard failure whenever a certificate is missing.
+  result:
+    label: Numerically checked
+    text: >-
+      229 tests, including statistical law tests at fixed seeds, pass at tag
+      v0.1.0 (5 December 2026).
+  stack: Python ≥ 3.11 · NumPy, SciPy, SymPy, mpmath, pytest
+  tags: [Python, simulation, testing]
+  links:
+    - { label: Code, url: "https://github.com/luissimaoaf/exactjd" }
+    - { label: Tests, url: "https://github.com/luissimaoaf/exactjd/tree/v0.1.0/tests" }
 
 - slug: phd-thesis
   kind: thesis
@@ -45,29 +76,47 @@
   blurb: >-
     Sampling SDE paths with no discretisation bias: guided bridges with
     rough-path certificates, Bernoulli-factory races and exact jump skeletons.
+    Three papers, each implemented in exactjd.
+  stack: LaTeX · algorithms in Python (exactjd)
   tags: [exact simulation, rough paths, Bernoulli factories]
   links:
     - { label: Thesis, url: "https://github.com/luissimaoaf/phd/blob/main/pdfs/thesis.pdf" }
     - { label: Papers 1–3, url: "/projects/phd-thesis/#papers" }
 
-- slug: exactjd
-  kind: software
-  status: Python library, v0.1.0
-  title: exactjd
+- slug: index-sv
+  kind: research
+  status: Working note · draft, not yet submitted
+  title: Stochastic volatility vs GARCH on six equity indices
   blurb: >-
-    The thesis algorithms as a tested Python package, with reproducible random
-    streams, explicit certificates and statistical law tests.
-  tags: [Python, simulation, testing]
+    Bayesian SV with two independent exact-posterior MCMC samplers, against the
+    GARCH family out of sample on six equity indices, 2020–2026.
+  result:
+    label: Numerically checked
+    text: >-
+      From 2023, GJR-GARCH with Student-t errors has the lowest average loss; SV
+      with leverage cannot be distinguished from it on the European and
+      Japanese indices (Diebold–Mariano).
+  stack: Python · NumPy, SciPy, arch, yfinance
+  tags: [volatility, Bayesian, MCMC]
   links:
-    - { label: Code, url: "https://github.com/luissimaoaf/exactjd" }
+    - { label: Paper, url: "https://github.com/luissimaoaf/index-sv/blob/main/paper/main.pdf" }
+    - { label: Code, url: "https://github.com/luissimaoaf/index-sv" }
 
 - slug: optionpricing
   kind: software
-  status: Python library
+  status: Python library, v0.2.0
   title: optionpricing
   blurb: >-
     American, European and Bermudan pricing: trees, ALO collocation, finite
     differences, COS and Monte Carlo, with Greeks and implied volatility.
+  result:
+    label: Tested
+    text: >-
+      Test suite runs in CI on Python 3.11–3.13; the report benchmarks speed
+      against QuantLib's ALO engine.
+  badge: https://github.com/luissimaoaf/optionpricing/actions/workflows/tests.yml/badge.svg
+  badge_link: https://github.com/luissimaoaf/optionpricing/actions/workflows/tests.yml
+  stack: Python ≥ 3.11 · NumPy, SciPy; QuantLib for reference tests
   tags: [Python, derivatives, numerics]
   links:
     - { label: Report, url: "https://github.com/luissimaoaf/optionpricing/blob/main/reports/tex/report.pdf" }

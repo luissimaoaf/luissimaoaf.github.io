@@ -1,14 +1,17 @@
 {% assign p = include.p %}
-<article class="card" data-kind="{{ p.kind }}">
+<article class="card{% if p.featured %} card-featured{% endif %}" data-kind="{{ p.kind }}">
   <a class="card-media" href="{{ '/projects/' | append: p.slug | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true">
     <img src="{{ '/assets/img/thumbs/' | append: p.slug | append: '.png' | relative_url }}" alt="" loading="lazy">
   </a>
   <div class="card-body">
-    <p class="kind">{{ p.kind }} · {{ p.status }}</p>
+    <p class="kind">{% if p.featured %}<span class="featured">Featured</span> {% endif %}{{ p.kind }} · {{ p.status }}</p>
     <h3><a href="{{ '/projects/' | append: p.slug | append: '/' | relative_url }}">{{ p.title }}</a></h3>
     <p class="blurb">{{ p.blurb }}</p>
+    {% if p.result %}<p class="result"><span class="label">{{ p.result.label }}</span> {{ p.result.text }}</p>{% endif %}
+    {% if p.stack %}<p class="stack">{{ p.stack }}</p>{% endif %}
     <ul class="chips">
       {% for l in p.links %}<li><a href="{{ l.url | relative_url }}">{{ l.label }}</a></li>{% endfor %}
+      {% if p.badge %}<li class="badge"><a href="{{ p.badge_link }}"><img src="{{ p.badge }}" alt="CI tests status" height="20" loading="lazy"></a></li>{% endif %}
     </ul>
   </div>
 </article>

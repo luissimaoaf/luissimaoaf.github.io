@@ -26,7 +26,7 @@ races, exact jump skeletons) and the thesis's numerical experiments.
 
 ## Status
 
-<span class="label">Numerically checked</span> At tag `v0.1.0` the test suite (229 tests,
+<span class="label">Numerically checked</span> At tag `v0.1.0` the [test suite](https://github.com/luissimaoaf/exactjd/tree/v0.1.0/tests) (229 tests,
 including statistical law tests at fixed seeds) passes (5 December 2026).
 
 <p class="note">Unreviewed research prototype in floating point. A passing test is finite numerical

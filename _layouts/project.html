@@ -6,6 +6,7 @@ layout: default
   <p class="back"><a href="{{ '/' | relative_url }}">← All projects</a></p>
   <p class="kind">{{ p.kind }} · {{ p.status }}</p>
   <h1>{{ p.title }}</h1>
+  {% if p.stack %}<p class="stack">{{ p.stack }}</p>{% endif %}
   <ul class="chips chips-lg">
     {% for l in p.links %}<li><a href="{{ l.url | relative_url }}">{{ l.label }}</a></li>{% endfor %}
   </ul>

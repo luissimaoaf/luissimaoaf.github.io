@@ -38,3 +38,7 @@ op.implied_volatility(put, market, 9.0)
 Inputs broadcast as arrays. Every pricer validates its inputs and returns the exact value at
 $$T = 0$$ and at $$\sigma = 0$$. A technical report compares speed with QuantLib's ALO engine and
 documents the methods and their convergence. The aim is readable, independently checked methods.
+
+The [test suite](https://github.com/luissimaoaf/optionpricing/tree/main/tests) runs on every push on
+Python 3.11, 3.12 and 3.13:
+[![tests](https://github.com/luissimaoaf/optionpricing/actions/workflows/tests.yml/badge.svg)](https://github.com/luissimaoaf/optionpricing/actions/workflows/tests.yml)
