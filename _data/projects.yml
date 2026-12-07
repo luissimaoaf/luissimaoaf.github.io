@@ -71,7 +71,7 @@
 
 - slug: phd-thesis
   kind: thesis
-  status: PhD thesis, ISCTE-IUL (submission late 2026)
+  status: PhD thesis, ISCTE-IUL · submitted December 2026, awaiting defence
   title: Exact simulation of multivariate jump diffusions with unbounded intensities
   blurb: >-
     Sampling SDE paths with no discretisation bias: guided bridges with
